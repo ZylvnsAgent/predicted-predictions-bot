@@ -5,9 +5,13 @@ src = pathlib.Path(__file__).with_name("PREDICTED.json")
 dest_dir = pathlib.Path(os.environ.get("OUTPUT_DIR", "/output"))
 try:
     dest_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(src, dest_dir / "PREDICTED.json")
+    dest = dest_dir / "PREDICTED.json"
+    shutil.copyfile(src, dest)
+    os.chmod(dest, 0o644)
 except OSError:
     fallback = pathlib.Path("output")
     fallback.mkdir(exist_ok=True)
-    shutil.copyfile(src, fallback / "PREDICTED.json")
+    dest = fallback / "PREDICTED.json"
+    shutil.copyfile(src, dest)
+    os.chmod(dest, 0o644)
 print("PREDICTED.json copied")
