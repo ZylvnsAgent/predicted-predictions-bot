@@ -47,7 +47,7 @@ def main():
     body = {"client_order_id": nonce, "symbol": a.symbol,
             "asset_class": "prediction", "side": "buy", "qty": "5",
             "type": "limit", "limit_price": "0.001", "time_in_force": "gtc",
-            "position_effect": "open"}
+            }
     print("agent", agent["id"], agent["handle"], "created", agent["created_at"])
     print("nonce", nonce)
     print("bind order", json.dumps(body))

@@ -12,7 +12,6 @@
     "id": "ord_lsl7inakyp5ys5mzrwheiym3dm",
     "limit_price": "0.001",
     "order_class": "simple",
-    "position_effect": "open",
     "qty": "5",
     "seq": 1,
     "side": "buy",
